@@ -4,7 +4,7 @@ export async function GET(request) {
     return Response.json({ error: 'GNEWS_API_KEY is not configured.' }, { status: 503 });
   }
   const endpoint = new URL('https://gnews.io/api/v4/search');
-  endpoint.searchParams.set('q', 'football OR soccer OR "Premier League"');
+  endpoint.searchParams.set('q', '(soccer OR "Premier League" OR "Champions League" OR "La Liga" OR "Bundesliga") AND NOT NFL AND NOT "American football"');
   endpoint.searchParams.set('lang', 'en');
   endpoint.searchParams.set('max', '10');
   endpoint.searchParams.set('sortby', 'publishedAt');
